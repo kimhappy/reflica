@@ -1,0 +1,16 @@
+[package]
+name = "reflica"
+version = "0.1.0"
+edition = "2018"
+description = "Automatically implement AsRef / AsMut from Deref / DerefMut implementations"
+authors = ["Hwanhee Kim <babtul21@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/kimhappy/reflica"
+readme = "README.md"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+quote = "1"
+syn = { version = "2", features = ["full"] }
