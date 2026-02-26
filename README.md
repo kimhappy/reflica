@@ -1,5 +1,5 @@
 # reflica
-Automatically implements `AsRef` / `AsMut` from `Deref` / `DerefMut`.
+Automatically implements `Deref` / `DerefMut` / `AsRef` / `AsMut` from the given `deref` / `deref_mut`.
 
 [![crates.io](https://img.shields.io/crates/v/reflica?style=flat-square)](https://crates.io/crates/reflica)
 [![docs.rs](https://img.shields.io/docsrs/reflica?style=flat-square)](https://docs.rs/reflica/latest/reflica)
@@ -7,29 +7,28 @@ Automatically implements `AsRef` / `AsMut` from `Deref` / `DerefMut`.
 
 ## Example
 ```rust
-use std::ops::{Deref, DerefMut};
-
 struct Wrapper {
     value: String,
 }
 
 #[reflica::reflica]
-impl Deref for Wrapper {
+impl Wrapper {
     type Target = String;
+
+    pub fn new(value: String) -> Self {
+        Self { value }
+    }
 
     fn deref(&self) -> &Self::Target {
         &self.value
     }
-}
 
-#[reflica::reflica]
-impl DerefMut for Wrapper {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.value
     }
 }
 
-let mut wrapper = Wrapper { value: "Hello".to_string() };
+let mut wrapper = Wrapper::new("Hello".into());
 
 let as_ref: &str = wrapper.as_ref();
 assert_eq!(as_ref, "Hello");
