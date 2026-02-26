@@ -1,6 +1,6 @@
 [package]
 name = "reflica"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2018"
 description = "Automatically implements Deref / DerefMut / AsRef / AsMut from the given deref / deref_mut"
 authors = ["Hwanhee Kim <babtul21@gmail.com>"]
